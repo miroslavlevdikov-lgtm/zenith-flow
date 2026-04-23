@@ -10,32 +10,32 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.zenithflow.app.data.entity.ZNFLBookingEntity
-import com.zenithflow.app.ui.theme.BlueAccent
-import com.zenithflow.app.ui.theme.BackgroundWhite
+import com.zenithflow.app.ui.theme.ZenithEmerald
+import com.zenithflow.app.ui.theme.ZenithNavy
 
 @Composable
 fun CheckoutDialog(booking: ZNFLBookingEntity, onConfirm: () -> Unit) {
     AlertDialog(
         onDismissRequest = onConfirm,
         title = {
-            Text("Booking Confirmed!", style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold, color = BlueAccent),
+            Text("Session Confirmed!", style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold, color = ZenithNavy),
                 textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         },
         text = {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("Booking #${booking.bookingNumber}", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold), textAlign = TextAlign.Center)
+                Text("Session #${booking.bookingNumber}", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, color = ZenithEmerald), textAlign = TextAlign.Center)
                 Spacer(modifier = Modifier.height(8.dp))
-                Text("Our consultant will contact you within 24 hours to confirm your session details and schedule the online conference or office visit.",
+                Text("Our advisor will reach out within 24 hours to confirm your session details and arrange the consultation.",
                     style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant), textAlign = TextAlign.Center)
             }
         },
         confirmButton = {
             Button(onClick = onConfirm, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(48.dp),
-                shape = RoundedCornerShape(24.dp), colors = ButtonDefaults.buttonColors(containerColor = BlueAccent, contentColor = BackgroundWhite)) {
-                Text("View My Bookings", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+                shape = RoundedCornerShape(8.dp), colors = ButtonDefaults.buttonColors(containerColor = ZenithNavy, contentColor = ZenithEmerald)) {
+                Text("VIEW MY SESSIONS", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
             }
         },
         containerColor = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(12.dp),
     )
 }

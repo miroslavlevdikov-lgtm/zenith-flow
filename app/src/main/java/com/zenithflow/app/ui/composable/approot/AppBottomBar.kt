@@ -13,11 +13,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import com.zenithflow.app.ui.composable.navigation.NavRoute
+import com.zenithflow.app.ui.theme.ZenithEmerald
+import com.zenithflow.app.ui.theme.ZenithNavy
 
 data class BottomNavItem(
     @field:StringRes val titleRes: Int,
@@ -31,33 +34,36 @@ fun AppBottomBar(
     navigationItems: List<BottomNavItem>,
     onNavigateToRoute: (BottomNavItem) -> Unit,
 ) {
-
     NavigationBar(
-        containerColor = MaterialTheme.colorScheme.primary,
-        contentColor = MaterialTheme.colorScheme.onPrimary,
+        containerColor = ZenithNavy,
+        contentColor = ZenithEmerald,
     ) {
         navigationItems.forEach { item ->
+            val selected = isSelectedDestination(currentDestination, item.route)
             NavigationBarItem(
-                selected = isSelectedDestination(currentDestination, item.route),
+                selected = selected,
                 onClick = { onNavigateToRoute(item) },
                 icon = {
                     Icon(
                         imageVector = item.icon,
                         contentDescription = stringResource(item.titleRes),
-                        modifier = Modifier.size(26.dp)
+                        modifier = Modifier.size(if (selected) 28.dp else 24.dp)
                     )
-
                 },
                 label = {
-                    Text(text = stringResource(item.titleRes))
+                    Text(
+                        text = stringResource(item.titleRes),
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
+                        )
+                    )
                 },
-
                 colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = MaterialTheme.colorScheme.onPrimary,
-                    selectedTextColor = MaterialTheme.colorScheme.onPrimary,
-                    indicatorColor = Color.Transparent,
-                    unselectedIconColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.5f),
-                    unselectedTextColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.5f),
+                    selectedIconColor = ZenithEmerald,
+                    selectedTextColor = ZenithEmerald,
+                    indicatorColor = ZenithEmerald.copy(alpha = 0.15f),
+                    unselectedIconColor = Color.White.copy(alpha = 0.45f),
+                    unselectedTextColor = Color.White.copy(alpha = 0.45f),
                 ),
             )
         }

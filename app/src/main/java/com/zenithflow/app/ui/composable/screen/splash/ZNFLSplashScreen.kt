@@ -28,10 +28,10 @@ import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 import com.zenithflow.app.R
-import com.zenithflow.app.ui.theme.BackgroundWhite
-import com.zenithflow.app.ui.theme.BlueAccent
-import com.zenithflow.app.ui.theme.NavyDeep
-import com.zenithflow.app.ui.theme.NavySurface
+import com.zenithflow.app.ui.theme.ZenithSurface
+import com.zenithflow.app.ui.theme.ZenithEmerald
+import com.zenithflow.app.ui.theme.ZenithNavy
+import com.zenithflow.app.ui.theme.ZenithNavySurface
 import com.zenithflow.app.ui.viewmodel.SPRBTSplashVM
 
 @Composable
@@ -57,7 +57,7 @@ fun SplashScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(NavyDeep, NavySurface))),
+            .background(Brush.verticalGradient(listOf(ZenithNavy, ZenithNavySurface))),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -73,15 +73,15 @@ fun SplashScreen(
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    color = BackgroundWhite
+                    fontWeight = FontWeight.ExtraBold,
+                    color = ZenithSurface
                 ),
                 modifier = Modifier.alpha(alpha.value),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "IT Consulting & Strategy",
-                style = MaterialTheme.typography.bodyMedium.copy(color = BlueAccent),
+                text = "Premium Technology Advisory",
+                style = MaterialTheme.typography.bodyMedium.copy(color = ZenithEmerald),
                 modifier = Modifier.alpha(alpha.value),
             )
         }

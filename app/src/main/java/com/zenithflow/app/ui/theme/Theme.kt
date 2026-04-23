@@ -4,32 +4,34 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
-private val SpiritbeColorScheme = lightColorScheme(
-    primary = BlueAccent,
-    onPrimary = BackgroundWhite,
-    primaryContainer = BlueLight.copy(alpha = 0.15f),
-    onPrimaryContainer = NavyDeep,
-    secondary = NavyDeep,
-    onSecondary = BackgroundWhite,
-    background = BackgroundWhite,
-    onBackground = DarkSlate,
-    surface = SurfaceAlt,
-    onSurface = DarkSlate,
-    surfaceVariant = SurfaceAlt,
-    onSurfaceVariant = MutedSlate,
-    outline = LightBorder,
-    error = ErrorRed,
-    onError = BackgroundWhite,
+private val ZenithColorScheme = lightColorScheme(
+    primary = ZenithEmerald,
+    onPrimary = ZenithNavy,
+    primaryContainer = ZenithEmeraldLight,
+    onPrimaryContainer = ZenithNavy,
+    secondary = ZenithNavy,
+    onSecondary = ZenithSurface,
+    secondaryContainer = ZenithNavySurface,
+    onSecondaryContainer = ZenithEmeraldLight,
+    background = ZenithBackground,
+    onBackground = ZenithSlate,
+    surface = ZenithSurface,
+    onSurface = ZenithSlate,
+    surfaceVariant = ZenithBackground,
+    onSurfaceVariant = ZenithMuted,
+    outline = ZenithBorder,
+    error = ZenithError,
+    onError = ZenithSurface,
 )
 
 @Composable
-fun ServiceAppSPRBTTheme(content: @Composable () -> Unit) {
+fun ServiceZNFLTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = SpiritbeColorScheme,
+        colorScheme = ZenithColorScheme,
         typography = Typography,
         content = content,
     )
 }
 
 @Composable
-fun ServiceZNFLTheme(content: @Composable () -> Unit) = ServiceAppSPRBTTheme(content = content)
+fun ServiceAppSPRBTTheme(content: @Composable () -> Unit) = ServiceZNFLTheme(content = content)
