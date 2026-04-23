@@ -58,6 +58,20 @@ import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 import com.zenithflow.app.R
 import com.zenithflow.app.data.model.ServiceModel
+
+private val serviceImageUrls = mapOf(
+    1 to "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600",
+    2 to "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600",
+    3 to "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600",
+    4 to "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600",
+    5 to "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=600",
+    6 to "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600",
+    7 to "https://images.unsplash.com/photo-1551434678-e076c223a692?w=600",
+    8 to "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600",
+)
+
+private fun serviceImageModel(service: ServiceModel): Any =
+    serviceImageUrls[service.id] ?: service.imageRes
 import com.zenithflow.app.ui.composable.shared.SPRBTContentWrapper
 import com.zenithflow.app.ui.composable.shared.SPRBTEmptyView
 import com.zenithflow.app.ui.state.ZNFLDataUiState
@@ -162,7 +176,7 @@ private fun HomeContent(
                                 .fillMaxSize()
                                 .clickable { onNavigateToServiceDetails(svc.id) }) {
                             AsyncImage(
-                                model = svc.imageRes,
+                                model = serviceImageModel(svc),
                                 contentDescription = svc.name,
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize()
@@ -283,7 +297,7 @@ private fun ServiceCard(service: ServiceModel, onClick: () -> Unit) {
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             AsyncImage(
-                model = service.imageRes,
+                model = serviceImageModel(service),
                 contentDescription = service.name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
