@@ -1,0 +1,62 @@
+<resources>
+    <string name="app_name">ZenithFlow</string>
+
+    <!-- shared -->
+    <string name="price">£%1$.2f</string>
+    <string name="price_per_hour">£%1$.2f / per hour</string>
+
+    <!-- top bar titles -->
+    <string name="top_bar_home_title">Spiritbe Tech Core</string>
+    <string name="top_bar_bookings_title">My Bookings</string>
+    <string name="top_bar_checkout_title">Book Service</string>
+    <string name="top_bar_settings_title">Settings</string>
+    <string name="top_bar_service_details_title">Service Details</string>
+
+    <!-- bottom bar navigation item titles -->
+    <string name="bottom_bar_nav_item_home_title">Home</string>
+    <string name="bottom_bar_nav_item_bookings_title">Bookings</string>
+    <string name="bottom_bar_nav_item_settings_title">Settings</string>
+
+    <!-- onboarding screen -->
+    <string name="page_1_title">Expert IT Consulting</string>
+    <string name="page_2_title">Cutting-Edge Solutions</string>
+    <string name="page_3_title">Grow Your Business</string>
+    <string name="page_1_description">Our team of certified IT professionals delivers tailored technology strategies to accelerate your business growth.</string>
+    <string name="page_2_description">From cloud migration to cybersecurity, we implement the latest technology solutions to keep you ahead of the competition.</string>
+    <string name="page_3_description">Partner with Spiritbe Tech Core and transform your digital infrastructure into a powerful business advantage.</string>
+    <string name="next_button_title">Next</string>
+    <string name="start_button_title">Get Started</string>
+    <string name="skip_button_title">Skip</string>
+
+    <!-- home screen -->
+    <string name="services_state_empty_primary_text">No services available</string>
+    <string name="button_view_details_text">Learn More</string>
+
+    <!-- service details -->
+    <string name="service_image_description">IT Service</string>
+    <string name="button_book_consultation_text">Book Consultation</string>
+    <string name="service_details_state_empty_primary_text">No information available about this service</string>
+
+    <!-- checkout screen -->
+    <string name="checkout_text_field_first_name">First Name</string>
+    <string name="checkout_text_field_last_name">Last Name</string>
+    <string name="checkout_text_field_email">Email Address</string>
+    <string name="button_confirm_booking_text">Confirm Booking</string>
+
+    <!-- bookings screen -->
+    <string name="bookings_state_empty_primary_text">No bookings yet — browse our IT services and book a consultation</string>
+    <string name="booking_number">Booking #%1$s</string>
+    <string name="booking_customer">Client: %1$s %2$s</string>
+
+    <!-- cancel booking dialog -->
+    <string name="cancel_booking_dialog_title">Cancel Booking?</string>
+    <string name="clear_card_dialog_text">Are you sure you want to cancel this booking? This action cannot be undone.</string>
+
+    <!-- settings screen -->
+    <string name="settings_screen_company_label">Company</string>
+    <string name="settings_screen_version_label">Version</string>
+    <string name="settings_screen_customer_support_label">Customer Support</string>
+    <string name="company_name">Spiritbe Tech Core Ltd</string>
+    <string name="app_version">1.0.0</string>
+    <string name="customer_support_link">https://spiritbetechnologyy.uk/</string>
+</resources>
